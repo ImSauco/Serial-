@@ -1,0 +1,131 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series CODM</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<header id="home" class="home-intro">
+<p id="home-credit">Sauco presenta</p>
+<h1>Series de CODM</h1>
+<select id="series" aria-label="Elige una serie">
+<option value="">Elige una serie</option>
+</select>
+</header>
+<div id="series-loading" role="status" hidden>
+<span>Cargando historia…</span>
+</div>
+<header id="story-start" hidden>
+<h1 id="story-title"></h1>
+<button id="start-story" type="button">Comenzar historia</button>
+<a id="story-back" href="#home">Volver al inicio</a>
+</header>
+<section id="campaign" aria-labelledby="campaign-title" hidden>
+<h2 id="campaign-title" tabindex="-1">Prólogo</h2>
+<p id="campaign-intro" aria-hidden="true"></p>
+<p id="campaign-accessible" class="visually-hidden"></p>
+<button id="continue-story" type="button" hidden>Continuar</button>
+</section>
+<section id="vega-scene" aria-label="Oficina de Vega" hidden>
+<img src="oficina-de-vega-paleta-fria.png" alt="Vega, de pie en su oficina, mira al mercenario, cuya silueta se recorta en primer plano.">
+<div id="vega-dialogue" role="group" aria-label="Conversación con Vega" tabindex="-1">
+<p><strong>Vega</strong> <span>Todos mis mercenarios están ocupados. He llamado hasta al último de la lista. Tú eres la única opción que me queda.</span></p>
+<p><strong>Tú</strong> <span>¿Por qué me suena a que no quieres que haga esto?</span></p>
+<p><strong>Vega</strong> <span>Nunca has salido al mundo real, novato. Y esto es serio. Hace tres noches salió una llamada de socorro de Arista. Me piden que recupere el registro antes del amanecer. Quiero que averigües quién hizo la llamada.</span></p>
+<p><strong>Tú</strong> <span>Dame el contrato.</span></p>
+<p><strong>Vega</strong> <span>Espero que los años de entrenamiento hayan servido para algo, ahora vete.</span></p>
+<button id="continue-to-contracts" type="button">Continuar a los contratos</button>
+</div>
+</section>
+<section id="recruit-scene" class="illustrated-scene" aria-label="El recluta · Llegada a Arista" hidden>
+<div class="recruit-panorama">
+<img src="el-recluta-base-nevada-v5.png" alt="Desde una ladera nevada, el mercenario observa las ruinas de Arista y su torre partida al otro lado del valle.">
+<img class="recruit-vega" src="vega-hablando-por-radio.png" alt="Vega habla por radio desde su despacho.">
+</div>
+<div id="recruit-dialogue" class="scene-dialogue" role="group" aria-label="Conversación por radio con Vega" tabindex="-1">
+<p><strong>Tú</strong> <span>Vega, acabo de salir de Arista. Todos los hostiles han sido eliminados. Apenas quedaba algo en pie por donde buscar, pero encontre la sala de comunicaciones.</span></p>
+<p><strong>Vega</strong> <span>¿Tienes el nombre del técnico?</span></p>
+<p><strong>Tú</strong> <span>Si, se llamaba Tom Baker. El mensaje de socorro salión entrecortado, en la grabación del archivo dice su nombre y algo más que no logré entender.</span></p>
+<p><strong>Vega</strong> <span>¿Qué más escuchaste en la grabación?</span></p>
+<p><strong>Tú</strong> <span>No logré entenderlo del todo, hablaba de la unión de la Estrella Roja y el Á gila</span></p>
+
+<button id="continue-recruit" type="button">Continuar al contrato</button>
+</div>
+</section>
+<div id="series-view" hidden>
+<header>
+<button id="back-home" class="back-button" type="button">Volver al inicio</button>
+<div class="hud-heading">
+<h1 id="title" tabindex="-1"></h1>
+<p id="description"></p>
+</div>
+<p class="hud-wallet">Monedero <strong id="wallet" aria-live="polite"></strong></p>
+<div class="progress">
+<strong id="progress-label" aria-live="polite"></strong>
+<progress id="progress" aria-labelledby="progress-label"></progress>
+</div>
+<p id="storage-warning" role="status" hidden></p>
+</header>
+<div id="series-content">
+<nav class="hud-controls" aria-label="Paneles de la serie">
+<button id="contracts-toggle" type="button" aria-expanded="false" aria-controls="contracts">Contratos</button>
+<button id="shop-toggle" type="button" aria-expanded="false" aria-controls="shop">Tienda</button>
+</nav>
+<section id="shop" class="hud-window" aria-labelledby="shop-toggle" hidden>
+<form id="shop-form">
+<p>Hueco para accesorio · <strong id="slot-price"></strong></p>
+<label for="weapon">Arma</label>
+<select id="weapon" required>
+<option value="">Elige un arma</option>
+</select>
+<button id="buy-slot" type="submit" disabled>Comprar hueco</button>
+<p id="slot-count"></p>
+<p id="shop-feedback" role="status"></p>
+</form>
+<form class="catalog-form">
+<h3>Aptitudes de operador</h3>
+<label for="operator-type">Tipo de aptitud</label>
+<select id="operator-type" required>
+<option value="">Elige un tipo</option>
+<option value="operator-nonlethal">No letal</option>
+<option value="operator-lethal">Letal</option>
+</select>
+<button type="submit" disabled>Comprar aptitud</button>
+<p role="status"></p>
+</form>
+<form class="catalog-form">
+<h3>Rachas de bajas</h3>
+<label for="streak-type">Tipo de racha</label>
+<select id="streak-type" required>
+<option value="">Elige un tipo</option>
+<option value="streak-nonlethal">No letal</option>
+<option value="streak-lethal">Letal</option>
+</select>
+<button type="submit" disabled>Comprar racha</button>
+<p role="status"></p>
+</form>
+<form class="catalog-form" data-product="camouflage">
+<h3>Camuflaje de arma · <span data-price></span></h3>
+<button type="submit" disabled>Comprar camuflaje</button>
+<p role="status"></p>
+</form>
+<form class="catalog-form" data-product="weapon">
+<h3>Arma nueva · <span data-price></span></h3>
+<label for="new-weapon">Escribe el nombre del arma para confirmar la compra</label>
+<input id="new-weapon" type="text" maxlength="60" required>
+<button type="submit" disabled>Comprar arma</button>
+<p role="status"></p>
+</form>
+</section>
+<section id="contracts" class="hud-window" aria-labelledby="contracts-toggle" hidden>
+<ol id="episodes"></ol>
+</section>
+</div>
+</div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
